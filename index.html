@@ -1,98 +1,252 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Slujba zilei</title>
-<style>
-  :root { --font-size: 19px; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #ffffff;
-    color: #000000;
-    font-family: "Times New Roman", Times, Georgia, serif;
-    font-size: var(--font-size);
-    line-height: 1.65;
-  }
-  header {
-    position: sticky;
-    top: 0;
-    background: #ffffff;
-    border-bottom: 1px solid #cccccc;
-    padding: 10px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 20;
-  }
-  .tabs, .size-controls { display: flex; gap: 6px; }
-  .tab, .size-btn {
-    border: 1px solid #000000;
-    background: #ffffff;
-    color: #000000;
-    padding: 6px 12px;
-    font-family: inherit;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 4px;
-  }
-  .tab.active { background: #000000; color: #ffffff; }
-  .size-btn.active { border-color: #b00000; color: #b00000; font-weight: bold; }
-  main { max-width: 780px; margin: 0 auto; padding: 20px 16px 90px; }
-  .meta { border-bottom: 1px solid #dddddd; padding-bottom: 10px; margin-bottom: 18px; }
-  p { margin: 0 0 10px; }
-  .preot { color: #b00000; }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Slujbele Zilei</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --ink: #1e1c1a;
+      --muted: #6c665f;
+      --accent: #7a1c1c;
+      --border: #ddd6cb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px 14px 48px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Times New Roman", Times, Georgia, serif;
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .day-card.today {
+      border: 2px solid var(--accent);
+      box-shadow: 0 6px 20px rgba(122, 28, 28, 0.12);
+      order: 0;
+      margin: 4px 0;
+      background: #fffdfb;
+    }
+
+    .day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .day-date {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .badge-today {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: system-ui, -apple-system, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .tab-btn span {
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .tab-btn.active-link {
+      border-color: var(--accent);
+      background: #fdf6f6;
+      color: var(--accent);
+    }
+
+    .tab-btn.disabled {
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 14px 2px 4px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="tabs">
-    <button class="tab active" data-tab="vecernia" onclick="selectTab('vecernia')">Vecernia</button>
-    <button class="tab" data-tab="utrenia" onclick="selectTab('utrenia')">Utrenia</button>
-    <button class="tab" data-tab="liturghia" onclick="selectTab('liturghia')">Liturghia</button>
+  <div class="wrap">
+    <header>
+      <h1>Slujbele Zilei</h1>
+      <div class="sub" id="meta">Se încarcă lista…</div>
+    </header>
+    <main class="list" id="list"></main>
   </div>
-  <div class="size-controls">
-    <button class="size-btn" onclick="setSize(16, this)">Mic</button>
-    <button class="size-btn active" onclick="setSize(19, this)">Mijlociu</button>
-    <button class="size-btn" onclick="setSize(24, this)">Mare</button>
-  </div>
-</header>
-<main>
-  <div id="meta" class="meta">Se încarcă...</div>
-  <div id="content"></div>
-</main>
-<script>
-  let currentTab = "vecernia";
-  let dataSlujba = { titlu: "", data: "", vecernia: [], utrenia: [], liturghia: [] };
-  const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-  function render() {
-    document.getElementById("meta").textContent = dataSlujba.titlu ? `${dataSlujba.titlu} — ${dataSlujba.data || ""}` : "Slujba zilei";
-    const lines = dataSlujba[currentTab] || [];
-    document.getElementById("content").innerHTML = lines.length
-      ? lines.map(l => {
-          const s = esc(l.trim());
-          return /^PREOTUL\s*:/i.test(s) ? `<p><span class="preot">${s}</span></p>` : `<p>${s}</p>`;
-        }).join("\n")
-      : `<p>Nu există text pentru ${currentTab}.</p>`;
-  }
-  function selectTab(t) {
-    currentTab = t;
-    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
-    render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-  function setSize(px, btn) {
-    document.documentElement.style.setProperty("--font-size", px + "px");
-    document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-  }
-  fetch("slujba.json", { cache: "no-store" })
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(j => { dataSlujba = j; render(); })
-    .catch(() => { dataSlujba = { titlu: "Test", data: "27.12.2026", vecernia: [], utrenia: ["PREOTUL: Binecuvântat este Dumnezeul nostru!"], liturghia: [] }; render(); });
-</script>
+
+  <script>
+    const RO_DAYS = {
+      Monday: "Luni",
+      Tuesday: "Marți",
+      Wednesday: "Miercuri",
+      Thursday: "Joi",
+      Friday: "Vineri",
+      Saturday: "Sâmbătă",
+      Sunday: "Duminică"
+    };
+
+    function renderCard(day, isToday) {
+      const card = document.createElement("section");
+      card.className = "day-card" + (isToday ? " today" : "");
+
+      const roDay = RO_DAYS[day.zi_saptamana] || day.zi_saptamana || "";
+      const vecClass = day.vecernia_url ? "tab-btn active-link" : "tab-btn disabled";
+      const utrClass = day.utrenia_liturghia_url ? "tab-btn active-link" : "tab-btn disabled";
+
+      const vecHref = day.vecernia_url ? `href="${day.vecernia_url}" target="_blank" rel="noopener"` : "";
+      const utrHref = day.utrenia_liturghia_url ? `href="${day.utrenia_liturghia_url}" target="_blank" rel="noopener"` : "";
+
+      card.innerHTML = `
+        <div class="day-top">
+          <div class="day-date">${roDay}, ${day.data_ro}</div>
+          ${isToday ? '<div class="badge-today">Azi</div>' : ""}
+        </div>
+        <div class="tabs">
+          <a class="${vecClass}" ${vecHref}>
+            Vecernia
+            <span>${day.vecernia_url ? "PDF original" : "Indisponibil"}</span>
+          </a>
+          <a class="${utrClass}" ${utrHref}>
+            Utrenia și Sf. Liturghie
+            <span>${day.utrenia_liturghia_url ? "PDF original" : "Indisponibil"}</span>
+          </a>
+        </div>
+      `;
+      return card;
+    }
+
+    async function init() {
+      const metaEl = document.getElementById("meta");
+      const listEl = document.getElementById("list");
+
+      try {
+        const res = await fetch("slujbe.json?v=" + Date.now());
+        if (!res.ok) throw new Error("Nu am putut încărca slujbe.json");
+        const data = await res.json();
+
+        metaEl.textContent = `Sursa: slujbeortodoxe.com · Actualizat: ${data.actualizat_la || "—"}`;
+
+        const zile = Array.isArray(data.zile) ? data.zile : [];
+        const aziIso = data.azi_iso;
+
+        const idxToday = zile.findIndex(d => d.data_iso === aziIso);
+        const before = idxToday >= 0 ? zile.slice(0, idxToday) : [];
+        const todayItem = idxToday >= 0 ? zile[idxToday] : null;
+        const after = idxToday >= 0 ? zile.slice(idxToday + 1) : zile;
+
+        listEl.innerHTML = "";
+
+        if (before.length) {
+          const lbl = document.createElement("div");
+          lbl.className = "section-label";
+          lbl.textContent = "Zile anterioare";
+          listEl.appendChild(lbl);
+          before.forEach(d => listEl.appendChild(renderCard(d, false)));
+        }
+
+        if (todayItem) {
+          const lbl = document.createElement("div");
+          lbl.className = "section-label";
+          lbl.textContent = "Ziua liturgică de azi";
+          listEl.appendChild(lbl);
+          const todayCard = renderCard(todayItem, true);
+          listEl.appendChild(todayCard);
+          setTimeout(() => todayCard.scrollIntoView({ block: "center", behavior: "smooth" }), 120);
+        }
+
+        if (after.length) {
+          const lbl = document.createElement("div");
+          lbl.className = "section-label";
+          lbl.textContent = "Zile următoare";
+          listEl.appendChild(lbl);
+          after.forEach(d => listEl.appendChild(renderCard(d, false)));
+        }
+      } catch (err) {
+        metaEl.textContent = "Eroare la încărcare: " + err.message;
+      }
+    }
+
+    init();
+  </script>
 </body>
 </html>
