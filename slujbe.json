@@ -1,123 +1,234 @@
 {
  "slujbe": [
   {
+   "data": "",
+   "titlu": "Priveghi 1",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200000764.html"
+  },
+  {
+   "data": "",
+   "titlu": "Priveghi 2",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200000765.html"
+  },
+  {
+   "data": "",
+   "titlu": "Rânduiala Parastasului fără canoane",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200000560.html"
+  },
+  {
+   "data": "",
+   "titlu": "Rânduiala Utreniei",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200000255.html"
+  },
+  {
+   "data": "",
+   "titlu": "Rânduiala înmormântării mirenilor",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200004824.html"
+  },
+  {
+   "data": "",
+   "titlu": "Rînduiala Înmormântării mirenilor în Săptămâna Luminată",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200000566.html"
+  },
+  {
+   "data": "",
+   "titlu": "Sf.Liturghie a Sf.Ioan Gură de Aur",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200000261.html"
+  },
+  {
+   "data": "",
+   "titlu": "Sfeștania",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200000580.html"
+  },
+  {
+   "data": "",
+   "titlu": "Slujba Logodnei și Cununiei",
+   "varianta": "cu partituri",
+   "speciala": true,
+   "fisier": "slujbe/special-200001944.html"
+  },
+  {
+   "data": "",
+   "titlu": "Slujba Logodnei și Cununiei",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200002599.html"
+  },
+  {
+   "data": "",
+   "titlu": "Slujba Sfântului Botez",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200004150.html"
+  },
+  {
+   "data": "",
+   "titlu": "Slujba Sfântului Maslu",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200002593.html"
+  },
+  {
+   "data": "",
+   "titlu": "Tedeum la Anul Nou 2027",
+   "varianta": "",
+   "speciala": true,
+   "fisier": "slujbe/special-200010696.html"
+  },
+  {
    "data": "2026-12-25",
    "titlu": "Utrenia și Sfânta Liturghie",
    "varianta": "cu canoane",
+   "speciala": false,
    "fisier": "slujbe/2026-12-25-200010682.html"
   },
   {
    "data": "2026-12-25",
    "titlu": "Utrenia și Sfânta Liturghie",
    "varianta": "fără canoane",
+   "speciala": false,
    "fisier": "slujbe/2026-12-25-200010683.html"
   },
   {
    "data": "2026-12-25",
    "titlu": "Vecernia",
    "varianta": "",
+   "speciala": false,
    "fisier": "slujbe/2026-12-25-200010620.html"
   },
   {
    "data": "2026-12-25",
    "titlu": "Vecernia",
    "varianta": "cu Litie",
+   "speciala": false,
    "fisier": "slujbe/2026-12-25-200010672.html"
   },
   {
    "data": "2026-12-26",
    "titlu": "Utrenia și Sfânta Liturghie",
    "varianta": "cu canoane",
+   "speciala": false,
    "fisier": "slujbe/2026-12-26-200010626.html"
   },
   {
    "data": "2026-12-26",
    "titlu": "Utrenia și Sfânta Liturghie",
    "varianta": "fără canoane",
+   "speciala": false,
    "fisier": "slujbe/2026-12-26-200010627.html"
   },
   {
    "data": "2026-12-26",
    "titlu": "Vecernia",
    "varianta": "",
+   "speciala": false,
    "fisier": "slujbe/2026-12-26-200010632.html"
   },
   {
    "data": "2026-12-26",
    "titlu": "Vecernia",
    "varianta": "cu Litie",
+   "speciala": false,
    "fisier": "slujbe/2026-12-26-200010633.html"
   },
   {
    "data": "2026-12-27",
    "titlu": "Utrenia și Sfânta Liturghie",
    "varianta": "cu canoane",
+   "speciala": false,
    "fisier": "slujbe/2026-12-27-200010674.html"
   },
   {
    "data": "2026-12-27",
    "titlu": "Utrenia și Sfânta Liturghie",
    "varianta": "fără canoane",
+   "speciala": false,
    "fisier": "slujbe/2026-12-27-200010675.html"
   },
   {
    "data": "2026-12-27",
    "titlu": "Vecernia",
    "varianta": "",
+   "speciala": false,
    "fisier": "slujbe/2026-12-27-200010648.html"
   },
   {
    "data": "2026-12-30",
    "titlu": "Vecernia",
    "varianta": "",
+   "speciala": false,
    "fisier": "slujbe/2026-12-30-200010652.html"
   },
   {
    "data": "2026-12-31",
    "titlu": "Vecernia",
    "varianta": "",
+   "speciala": false,
    "fisier": "slujbe/2026-12-31-200010686.html"
   },
   {
    "data": "2026-12-31",
    "titlu": "Vecernia",
    "varianta": "cu Litie",
+   "speciala": false,
    "fisier": "slujbe/2026-12-31-200010687.html"
   },
   {
    "data": "2027-01-01",
    "titlu": "Utrenia și Sfânta Liturghie",
    "varianta": "cu canoane",
+   "speciala": false,
    "fisier": "slujbe/2027-01-01-200010692.html"
   },
   {
    "data": "2027-01-01",
    "titlu": "Vecernia",
    "varianta": "",
+   "speciala": false,
    "fisier": "slujbe/2027-01-01-200010700.html"
   },
   {
    "data": "2027-01-02",
    "titlu": "Vecernia",
    "varianta": "",
+   "speciala": false,
    "fisier": "slujbe/2027-01-02-200010704.html"
   },
   {
    "data": "2027-01-03",
    "titlu": "Utrenia și Sfânta Liturghie",
    "varianta": "cu canoane",
+   "speciala": false,
    "fisier": "slujbe/2027-01-03-200010708.html"
   },
   {
    "data": "2027-01-03",
    "titlu": "Utrenia și Sfânta Liturghie",
    "varianta": "fără canoane",
+   "speciala": false,
    "fisier": "slujbe/2027-01-03-200010709.html"
   },
   {
    "data": "2027-01-03",
    "titlu": "Vecernia",
    "varianta": "",
+   "speciala": false,
    "fisier": "slujbe/2027-01-03-200010714.html"
   }
  ]
