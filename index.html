@@ -64,7 +64,6 @@
     .day-card.today {
       border: 2px solid var(--accent);
       box-shadow: 0 6px 20px rgba(122, 28, 28, 0.12);
-      order: 0;
       margin: 4px 0;
       background: #fffdfb;
     }
@@ -143,6 +142,25 @@
       margin: 14px 2px 4px;
       font-family: system-ui, -apple-system, sans-serif;
     }
+
+    .special-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .special-item {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.98rem;
+    }
   </style>
 </head>
 <body>
@@ -152,6 +170,10 @@
       <div class="sub" id="meta">Se încarcă lista…</div>
     </header>
     <main class="list" id="list"></main>
+    <section id="special-section" style="display:none;">
+      <div class="section-label">Slujbe speciale</div>
+      <div class="special-list" id="special-list"></div>
+    </section>
   </div>
 
   <script>
@@ -198,6 +220,8 @@
     async function init() {
       const metaEl = document.getElementById("meta");
       const listEl = document.getElementById("list");
+      const specialSec = document.getElementById("special-section");
+      const specialList = document.getElementById("special-list");
 
       try {
         const res = await fetch("slujbe.json?v=" + Date.now());
@@ -240,6 +264,23 @@
           lbl.textContent = "Zile următoare";
           listEl.appendChild(lbl);
           after.forEach(d => listEl.appendChild(renderCard(d, false)));
+        }
+
+        const specials = Array.isArray(data.slujbe_speciale) ? data.slujbe_speciale : [];
+        if (specials.length > 0) {
+          specialList.innerHTML = "";
+          specials.forEach(s => {
+            const a = document.createElement("a");
+            a.className = "special-item";
+            a.href = s.url;
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.textContent = s.titlu;
+            specialList.appendChild(a);
+          });
+          specialSec.style.display = "block";
+        } else {
+          specialSec.style.display = "none";
         }
       } catch (err) {
         metaEl.textContent = "Eroare la încărcare: " + err.message;
