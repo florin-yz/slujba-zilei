@@ -1,7 +1,6 @@
 import datetime
 import json
 import re
-import subprocess
 import urllib.parse
 from pathlib import Path
 
@@ -9,125 +8,142 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE_URL = "https://www.slujbeortodoxe.com/"
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; SlujbaSync/1.0)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; SlujbaSync/2.0)"}
 
 MONTHS_RO = {
-    1: "ianuarie", 2: "februarie", 3: "martie", 4: "aprilie",
-    5: "mai", 6: "iunie", 7: "iulie", 8: "august",
-    9: "septembrie", 10: "octombrie", 11: "noiembrie", 12: "decembrie",
+    "ianuarie": 1, "februarie": 2, "martie": 3, "aprilie": 4,
+    "mai": 5, "iunie": 6, "iulie": 7, "august": 8,
+    "septembrie": 9, "octombrie": 10, "noiembrie": 11, "decembrie": 12,
 }
+MONTH_NAMES = {v: k for k, v in MONTHS_RO.items()}
 
 
-def date_tokens(dt: datetime.date) -> list[str]:
-    month_name = MONTHS_RO[dt.month]
-    return [
-        f"{dt.day:02d}.{dt.month:02d}.{dt.year}",
-        f"{dt.day}.{dt.month}.{dt.year}",
-        f"{dt.day:02d}-{dt.month:02d}-{dt.year}",
-        f"{dt.day:02d} {month_name}",
-        f"{dt.day} {month_name}",
-    ]
+def parse_date_from_text(text: str, fallback_year: int) -> datetime.date | None:
+    t = text.lower()
+
+    m = re.search(r"\b(\d{1,2})[./-](\d{1,2})(?:[./-](\d{4}))?\b", t)
+    if m:
+        day, month = int(m.group(1)), int(m.group(2))
+        year = int(m.group(3)) if m.group(3) else fallback_year
+        try:
+            return datetime.date(year, month, day)
+        except ValueError:
+            pass
+
+    for name, month in MONTHS_RO.items():
+        m = re.search(rf"\b(\d{{1,2}})\s+{name}(?:\s+(\d{{4}}))?\b", t)
+        if m:
+            day = int(m.group(1))
+            year = int(m.group(2)) if m.group(2) else fallback_year
+            try:
+                return datetime.date(year, month, day)
+            except ValueError:
+                pass
+
+    return None
 
 
-def find_best_pdf_url(html: str, dt: datetime.date) -> str | None:
-    soup = BeautifulSoup(html, "html.parser")
-    tokens = [t.lower() for t in date_tokens(dt)]
-    candidates = []
+def classify_service(text: str) -> str:
+    t = text.lower()
+    if "vecern" in t:
+        return "vecernia"
+    return "utrenia_liturghia"
+
+
+def collect_links_from_page(url: str, depth: int = 0, visited: set[str] | None = None) -> list[tuple[str, str]]:
+    if visited is None:
+        visited = set()
+    if url in visited or depth > 1:
+        return []
+    visited.add(url)
+
+    resp = requests.get(url, headers=HEADERS, timeout=30)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
+
+    results = []
+    subpages = []
 
     for a in soup.find_all("a", href=True):
-        href = urllib.parse.urljoin(BASE_URL, a["href"])
-        text = " ".join(a.get_text(" ", strip=True).split()).lower()
-        combined = f"{href.lower()} {text}"
+        href = urllib.parse.urljoin(url, a["href"].strip())
+        label = " ".join(a.get_text(" ", strip=True).split())
+        combined = f"{label} {href}".lower()
 
-        if ".pdf" not in combined and "pdf" not in combined:
+        if ".pdf" in combined or "export=download" in combined or "drive.google.com" in combined:
+            results.append((href, label or href))
+        elif depth == 0 and urllib.parse.urlparse(href).netloc == urllib.parse.urlparse(BASE_URL).netloc:
+            if any(k in combined for k in ("slujb", "arhiv", "duminic", "ziua", "calendar", "2026", "2027")):
+                if not any(ext in combined for ext in (".jpg", ".png", ".jpeg", ".gif", ".css", ".js", ".doc", ".docx")):
+                    subpages.append(href)
+
+    for sub in subpages[:6]:
+        try:
+            results.extend(collect_links_from_page(sub, depth=depth + 1, visited=visited))
+        except Exception:
             continue
 
-        score = 0
-        if any(tok in combined for tok in tokens):
-            score += 10
-        if ".pdf" in href.lower():
-            score += 5
-        candidates.append((score, href))
-
-    if not candidates:
-        return None
-    candidates.sort(key=lambda x: x[0], reverse=True)
-    return candidates[0][1]
-
-
-def extract_pdf_text_pdftotext(path: Path) -> list[str]:
-    res = subprocess.run(
-        ["pdftotext", "-layout", str(path), "-"],
-        check=True,
-        capture_output=True,
-        text=True,
-        errors="ignore",
-    )
-    lines = []
-    for raw in res.stdout.splitlines():
-        line = re.sub(r"\s{2,}", " ", raw).strip()
-        if not line:
-            continue
-        if re.fullmatch(r"\d{1,3}", line):
-            continue
-        if re.fullmatch(r"[CVMSPDcvmsdp]", line):
-            continue
-        lines.append(line)
-    return lines
-
-
-def detect_section(line: str, current: str) -> str:
-    up = re.sub(r"\s+", " ", line.upper()).strip()
-    if len(up) > 150:
-        return current
-    if re.search(r"\b(SF[ÂA]NTA\s+(ȘI\s+DUMNEZEIASCA\s+)?LITURGHIE|LITURGHIA\s+SF[ÂA]NTULUI|DUMNEZEIASCA\s+LITURGHIE)\b", up):
-        return "liturghia"
-    if re.search(r"\bVECERNIA\b", up) and "DUPĂ LITURGHIE" not in up:
-        return "vecernia"
-    if re.search(r"\bUTRENIA\b", up):
-        return "utrenia"
-    return current
-
-
-def split_services(lines: list[str], dt: datetime.date) -> dict:
-    vecernia, utrenia, liturghia = [], [], []
-    mode = "utrenia"
-    for line in lines:
-        mode = detect_section(line, mode)
-        if mode == "vecernia":
-            vecernia.append(line)
-        elif mode == "liturghia":
-            liturghia.append(line)
-        else:
-            utrenia.append(line)
-
-    return {
-        "data": dt.strftime("%d.%m.%Y"),
-        "titlu": lines[0] if lines else "Slujba zilei",
-        "vecernia": vecernia,
-        "utrenia": utrenia,
-        "liturghia": liturghia,
-    }
+    return results
 
 
 def main():
     today = datetime.date.today()
-    resp = requests.get(BASE_URL, headers=HEADERS, timeout=30)
-    resp.raise_for_status()
+    raw_links = collect_links_from_page(BASE_URL, depth=0)
 
-    pdf_url = find_best_pdf_url(resp.text, today)
-    if not pdf_url:
-        raise RuntimeError("Nu am găsit PDF pentru data de azi.")
+    days_map: dict[str, dict] = {}
 
-    pdf_resp = requests.get(pdf_url, headers=HEADERS, timeout=60)
-    pdf_resp.raise_for_status()
+    for href, label in raw_links:
+        dt = parse_date_from_text(f"{label} {href}", today.year)
+        if not dt:
+            continue
 
-    tmp_pdf = Path("slujba_azi.pdf")
-    tmp_pdf.write_bytes(pdf_resp.content)
+        kind = classify_service(f"{label} {href}")
+        # Ziua liturgică: Vecernia de sâmbătă seara aparține duminicii următoare
+        liturgical_dt = dt + datetime.timedelta(days=1) if (kind == "vecernia" and dt.weekday() == 5) else dt
+        key = liturgical_dt.isoformat()
 
-    lines = extract_pdf_text_pdftotext(tmp_pdf)
-    payload = split_services(lines, today)
-    Path("slujba.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        entry = days_map.setdefault(
+            key,
+            {
+                "data_iso": key,
+                "data_ro": liturgical_dt.strftime("%d.%m.%Y"),
+                "zi_saptamana": liturgical_dt.strftime("%A"),
+                "vecernia_url": None,
+                "vecernia_titlu": None,
+                "utrenia_liturghia_url": None,
+                "utrenia_liturghia_titlu": None,
+            },
+        )
+
+        if kind == "vecernia" and not entry["vecernia_url"]:
+            entry["vecernia_url"] = href
+            entry["vecernia_titlu"] = label or f"Vecernia — {dt.strftime('%d.%m.%Y')}"
+        elif kind == "utrenia_liturghia" and not entry["utrenia_liturghia_url"]:
+            entry["utrenia_liturghia_url"] = href
+            entry["utrenia_liturghia_titlu"] = label or f"Utrenia și Sfânta Liturghie — {dt.strftime('%d.%m.%Y')}"
+
+    # Asigură prezența zilei de azi chiar dacă site-ul are alt format de link
+    today_key = today.isoformat()
+    if today_key not in days_map:
+        days_map[today_key] = {
+            "data_iso": today_key,
+            "data_ro": today.strftime("%d.%m.%Y"),
+            "zi_saptamana": today.strftime("%A"),
+            "vecernia_url": None,
+            "vecernia_titlu": None,
+            "utrenia_liturghia_url": None,
+            "utrenia_liturghia_titlu": None,
+        }
+
+    ordered_days = [days_map[k] for k in sorted(days_map.keys())]
+
+    payload = {
+        "actualizat_la": datetime.datetime.now().strftime("%d.%m.%Y %H:%M"),
+        "azi_iso": today_key,
+        "sursa": BASE_URL,
+        "zile": ordered_days,
+    }
+
+    Path("slujbe.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":
