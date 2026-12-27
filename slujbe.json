@@ -1,34 +1,133 @@
 {
-  "actualizat_la": "27.12.2026 11:47",
+  "actualizat_la": "27.12.2026 12:00",
   "azi_iso": "2026-12-27",
   "sursa": "https://www.slujbeortodoxe.com/",
   "zile": [
     {
-      "data_iso": "2026-06-26",
-      "data_ro": "26.06.2026",
-      "zi_saptamana": "Friday",
-      "vecernia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010669-1afc31afc6/Slujba%20Ceasurilor%20%C3%8Emp%C4%83r%C4%83te%C5%9Fti%2C%20Obedni%C8%9Ba%20%C8%99i%20Vecernia%20unit%C4%83%20cu%20Sf.Liturghie%20a%20Sf.%20Vasile%20cel%20Mare%20din%20Ajunul%20Na%C5%9Fterii%20Domnului%2C%20joi%20diminea%C5%A3%C4%83%2C%2024.12.2026-6.pdf?ph=d865093a06",
-      "vecernia_titlu": "DESCĂRCAȚI Slu...26-6.pdf",
+      "data_iso": "2026-12-23",
+      "data_ro": "23.12.2026",
+      "zi_saptamana": "Wednesday",
+      "vecernia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010667-bb55abb55c/Vecernia%2023.12.2026%2C%20miercuri%20seara%2C%20Ajunul%20Cr%C4%83ciunului-6.pdf?ph=d865093a06",
+      "vecernia_titlu": "VECERNIA din 23/24 decembrie 2 026, m iercuri seara: Sfânta Cuvioasă Muceniță Eugenia (Ajunul Crăciunului)",
       "utrenia_liturghia_url": null,
       "utrenia_liturghia_titlu": null
     },
     {
-      "data_iso": "2026-09-29",
-      "data_ro": "29.09.2026",
-      "zi_saptamana": "Tuesday",
+      "data_iso": "2026-12-24",
+      "data_ro": "24.12.2026",
+      "zi_saptamana": "Thursday",
+      "vecernia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010667-bb55abb55c/Vecernia%2023.12.2026%2C%20miercuri%20seara%2C%20Ajunul%20Cr%C4%83ciunului-6.pdf?ph=d865093a06",
+      "vecernia_titlu": "VECERNIA din 23/24 decembrie 2 026, m iercuri seara: Sfânta Cuvioasă Muceniță Eugenia (Ajunul Crăciunului)",
+      "utrenia_liturghia_url": null,
+      "utrenia_liturghia_titlu": null
+    },
+    {
+      "data_iso": "2026-12-25",
+      "data_ro": "25.12.2026",
+      "zi_saptamana": "Friday",
+      "vecernia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010621-aa2feaa301/Vecernia%2025.12.2026%2C%20vineri%20seara%2C%20Soborul%20Maicii%20Domnului%3B%20Sf%C3%A2ntul%20Cuvios%20Nicodim%20cel%20Sfin%C5%A3it%20de%20la%20Tismana.pdf?ph=d865093a06",
+      "vecernia_titlu": "VECERNIA MARE fără Litie din 25/26 decembrie 2026, v ineri seara: †) Soborul Maicii Domnului; †) Sfântul Cuvios Nicodim cel Sfințit de la Tismana; †) Sfântul Cuvios Mucenic Gherasim de la Tismana",
+      "utrenia_liturghia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010685-001a1001a3/Na%C8%99terea%20Domnului%2C%2025.12.2026%2C%20vineri%20diminea%C8%9Ba%20%28Utrenia%20f%C4%83r%C4%83%20Canoane%29.pdf?ph=d865093a06",
+      "utrenia_liturghia_titlu": "UTRENIA (fără Canoane de rugăciune) şi SFÂNTA LITURGHIE a Sfântului Ioan Gură de Aur din 25 decembrie 2026 , vineri dimineața: (†) Nașterea cea după trup a Domnului Dumnezeu şi Mântuitorului nostru Iisus Hristos (Crăciunul)"
+    },
+    {
+      "data_iso": "2026-12-26",
+      "data_ro": "26.12.2026",
+      "zi_saptamana": "Saturday",
       "vecernia_url": null,
       "vecernia_titlu": null,
-      "utrenia_liturghia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010684-62cfa62cfc/Na%C8%99terea%20Domnului%2C%2025.12.2026%2C%20vineri%20diminea%C8%9Ba%20%28Utrenia%20cu%20Canoane%29-9.pdf?ph=d865093a06",
-      "utrenia_liturghia_titlu": "DESCĂRCAȚI Naș...e)-9.pdf"
+      "utrenia_liturghia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010629-46e1e46e20/Soborul%20Maicii%20Domnului%2C%20Sf.%20Cuvios%20Nicodim%20%C5%9Fi%20Sf.%20Cuvios%20Mucenic%20Gherasim%20de%20la%20Tismana%2C%2026.12.2026%2C%20s%C3%A2mb%C4%83t%C4%83%20diminea%C5%A3a%20%28Utrenia%20f%C4%83r%C4%83%20Canoane%29.pdf?ph=d865093a06",
+      "utrenia_liturghia_titlu": "UTRENIA (fără Canoane de rugăciune) și S FÂNTA LITURGHIE a Sfântului Ioan gură de Aur din 26 decembrie 2026 , sâmbătă dimineața: †) Soborul Maicii Domnului; †) Sfântul Cuvios Nicodim cel Sfințit de la Tismana; †) Sfântul Cuvios Mucenic Gherasim de la Tismana"
     },
     {
       "data_iso": "2026-12-27",
       "data_ro": "27.12.2026",
       "zi_saptamana": "Sunday",
-      "vecernia_url": null,
-      "vecernia_titlu": null,
+      "vecernia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010621-aa2feaa301/Vecernia%2025.12.2026%2C%20vineri%20seara%2C%20Soborul%20Maicii%20Domnului%3B%20Sf%C3%A2ntul%20Cuvios%20Nicodim%20cel%20Sfin%C5%A3it%20de%20la%20Tismana.pdf?ph=d865093a06",
+      "vecernia_titlu": "VECERNIA MARE fără Litie din 25/26 decembrie 2026, v ineri seara: †) Soborul Maicii Domnului; †) Sfântul Cuvios Nicodim cel Sfințit de la Tismana; †) Sfântul Cuvios Mucenic Gherasim de la Tismana",
+      "utrenia_liturghia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010677-9b7b29b7b5/Duminica%20dup%C4%83%20Na%C5%9Fterea%20Domnului%2C%20Sf%C3%A2ntul%20%C3%8Ent%C3%A2iul%20Mucenic%20%C5%9Fi%20Arhidiacon%20%C5%9Etefan%2C%20glas%205%2C%2027.12.2026%20%28Utrenia%20f%C4%83r%C4%83%20Canoane%29-2.pdf?ph=d865093a06",
+      "utrenia_liturghia_titlu": "UTRENIA (fără Canoane de rugăciune) și SFÂNTA LITURGHIE a Sfântului Ioan Gură de Aur din Duminica după Nașterea Domnului (a Sfinţilor Iosif Logodnicul, David Prorocul şi Iacob, rudenia Domnului) , 27 decembrie 2026, duminică dimineaţa: †) Sfântul Apostol întâiul Mucenic și Arhidiacon Ștefan; Sfântul Cuvios Teodor Mărturisitorul; Ap. Galateni 1, 11- 19; al Sfântului Ştefan: Fapte 6, 8-15; 7, 1-5, 47-60; Ev. Matei 2, 13-23 (Fuga în Egipt) ; a Sfântului Ştefan: Matei 21, 33-44; Glasul 5 , Voscreasna 8"
+    },
+    {
+      "data_iso": "2026-12-28",
+      "data_ro": "28.12.2026",
+      "zi_saptamana": "Monday",
+      "vecernia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010649-f2585f2587/Vecernia%2027.12.2026%2C%20duminic%C4%83%20seara.pdf?ph=d865093a06",
+      "vecernia_titlu": "VECERNIA din 27/28 decembrie 2026, d uminică seara: Sfinții 20.000 de Mucenici din Nicomidia",
       "utrenia_liturghia_url": null,
       "utrenia_liturghia_titlu": null
+    },
+    {
+      "data_iso": "2026-12-30",
+      "data_ro": "30.12.2026",
+      "zi_saptamana": "Wednesday",
+      "vecernia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010653-c3cfcc3cfd/Vecernia%2030.12.2026%2C%20miercuri%20seara%2C%20Odovania%20Praznicului%20Na%C5%9Fterii%20Domnului%2C%20Sf%C3%A2ntul%20Mucenic%20Hermes.pdf?ph=d865093a06",
+      "vecernia_titlu": "VECERNIA MARE fără Litie din 30/31 decembrie 2026, m iercuri seara: Odovania Praznicului Naşterii Domnului; † Sfântul Mucenic Hermes; Sfânta Cuvioasă Melania Romana",
+      "utrenia_liturghia_url": null,
+      "utrenia_liturghia_titlu": null
+    },
+    {
+      "data_iso": "2026-12-31",
+      "data_ro": "31.12.2026",
+      "zi_saptamana": "Thursday",
+      "vecernia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010653-c3cfcc3cfd/Vecernia%2030.12.2026%2C%20miercuri%20seara%2C%20Odovania%20Praznicului%20Na%C5%9Fterii%20Domnului%2C%20Sf%C3%A2ntul%20Mucenic%20Hermes.pdf?ph=d865093a06",
+      "vecernia_titlu": "VECERNIA MARE fără Litie din 30/31 decembrie 2026, m iercuri seara: Odovania Praznicului Naşterii Domnului; † Sfântul Mucenic Hermes; Sfânta Cuvioasă Melania Romana",
+      "utrenia_liturghia_url": null,
+      "utrenia_liturghia_titlu": null
+    },
+    {
+      "data_iso": "2027-01-01",
+      "data_ro": "01.01.2027",
+      "zi_saptamana": "Friday",
+      "vecernia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010701-4fec14fec3/Vecernia%2001.01.2027%2C%20vineri%20seara.pdf?ph=d865093a06",
+      "vecernia_titlu": "VECERNIA din 1/2 ianuarie 2027, v ineri seara: Înainte-prăznuirea Botezului Domnului; Sfântul Ierarh Silvestru, episcopul Romei; Sfântul Cuvios Serafim de Sarov (Sâmbăta dinaintea Botezului Domnului)",
+      "utrenia_liturghia_url": null,
+      "utrenia_liturghia_titlu": null
+    },
+    {
+      "data_iso": "2027-01-03",
+      "data_ro": "03.01.2027",
+      "zi_saptamana": "Sunday",
+      "vecernia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010705-063c5063c8/Vecernia%2002.01.2027%2C%20s%C3%A2mb%C4%83t%C4%83%20sear%C4%83%2C%20glas%206%2C%20Duminica%20dinaintea%20Botezului%20Domnului.pdf?ph=d865093a06",
+      "vecernia_titlu": "VECERNIA MARE fără Litie din 2/3 ianuarie 2027, s âmbătă seara: Sfântul Proroc Maleahi; Sfântul Mucenic Gordie; Duminica dinaintea Botezului Domnului",
+      "utrenia_liturghia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010711-dc88cdc88e/Duminica%20dinaintea%20Botezului%20Domnului%2C%20glas%206%2C%2003.01.2027%20%28Utrenia%20f%C4%83r%C4%83%20Canoane%29.pdf?ph=d865093a06",
+      "utrenia_liturghia_titlu": "UTRENIA (fără Canoane de rugăciune) şi S FÂNTA LITURGHIE a Sfântului Ioan Gură de Aur din Duminica dinaintea Bote zului Domnului, 3 ianuarie 2027, duminică dimineaţă: Sfântul Proroc Maleahi; Sfântul Mucenic Gordie ; Duminica dinaintea Botezului Domnului ; Ap. 2 Timotei 4, 5-8; Ev. Marcu 1, 1-8 (Predica Sfântului Ioan Botezătorul ) ; Glasul 6 , Voscreasna 9"
+    },
+    {
+      "data_iso": "2027-01-04",
+      "data_ro": "04.01.2027",
+      "zi_saptamana": "Monday",
+      "vecernia_url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010715-83bb883bba/Vecernia%2003.01.2027%2C%20duminic%C4%83%20seara.pdf?ph=d865093a06",
+      "vecernia_titlu": "VECERNIA din 3/4 ianuarie 2027, d uminică seara: Soborul Sfinților 70 de Apostoli; Sfinţii Cuvioşi Teoctist din Sicilia, Nichifor cel Lepros şi Apolinaria",
+      "utrenia_liturghia_url": null,
+      "utrenia_liturghia_titlu": null
+    }
+  ],
+  "slujbe_speciale": [
+    {
+      "titlu": "SLUJBA CEASURILOR ÎMPĂRĂTEȘTI, OBEDNIȚA ȘI VECERNIA UNITĂ CU SFÂNTA LITURGHIE A SFÂNTULUI VASILE CEL MARE din 24 decembrie 2026 , joi dimineaţa: Ajunul Naşterii Domnului",
+      "url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010669-1afc31afc6/Slujba%20Ceasurilor%20%C3%8Emp%C4%83r%C4%83te%C5%9Fti%2C%20Obedni%C8%9Ba%20%C8%99i%20Vecernia%20unit%C4%83%20cu%20Sf.Liturghie%20a%20Sf.%20Vasile%20cel%20Mare%20din%20Ajunul%20Na%C5%9Fterii%20Domnului%2C%20joi%20diminea%C5%A3%C4%83%2C%2024.12.2026-6.pdf?ph=d865093a06",
+      "data_iso": "2026-12-24"
+    },
+    {
+      "titlu": "PAVECERNIȚA MARE, urmată de Litie, din 24 decembrie 2026, j oi seara: (†) Nașterea Domnului (Crăciunul)",
+      "url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010671-e9c95e9c97/Pavecerni%C8%9Ba%20mare%20cu%20Litie%20din%2024.12.2026%2C%20joi%20seara%2C%20Na%C5%9Fterea%20Domnului-9.pdf?ph=d865093a06",
+      "data_iso": "2026-12-24"
+    },
+    {
+      "titlu": "VECERNIA MARE fără Litie din 31.12.2026 / 1.01.2027, j oi seara: (†) Tăierea-împrejur cea după trup a Domnului; †) Sfântul Ierarh Vasile cel Mare, arhiepiscopul Cezareei Capadociei și mama sa, Sfânta Emilia (Anul Nou. Tedeum)",
+      "url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010688-f10f8f10fb/Vecernia%2031.12.2026%2C%20joi%20seara%2C%20T%C4%83ierea%20%C3%AEmprejur%20a%20Domnului%2C%20Sf%C3%A2ntul%20Vasile%20cel%20Mare%2C%20Anul%20Nou.pdf?ph=d865093a06",
+      "data_iso": "2026-12-31"
+    },
+    {
+      "titlu": "VECERNIA MARE cu Litie din 31.12.2026 / 1.01.2027, j oi seara: (†) Tăierea-împrejur cea după trup a Domnului; †) Sfântul Ierarh Vasile cel Mare, arhiepiscopul Cezareei Capadociei și mama sa, Sfânta Emilia (Anul Nou. Tedeum)",
+      "url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010689-a62b9a62bb/Vecernia%20mare%20cu%20Litie%20din%2031.12.2026%2C%20joi%20seara%2C%20T%C4%83ierea%20%C3%AEmprejur%20a%20Domnului%2C%20Sf%C3%A2ntul%20Vasile%20cel%20Mare%2C%20Anul%20Nou.pdf?ph=d865093a06",
+      "data_iso": "2026-12-31"
+    },
+    {
+      "titlu": "UTRENIA (cu Canoanele de rugăciune) şi SFÂNTA LITURGHIE A SFÂNTULUI VASILE CEL MARE din 1 ianuarie 2027,vineri dimineaţa: (†) Tăierea-împrejur cea după trup a Domnului; †) Sfântul Ierarh Vasile cel Mare, arhiepiscopul Cezareei Capadociei și mama sa, Sfânta Emilia (Anul Nou. Tedeum. Harţi)",
+      "url": "https://d865093a06.clvaw-cdnwnd.com/058222a13495085d35f28b75b10a10dd/200010693-663086630a/T%C4%83ierea%20%C3%AEmprejur%20cea%20dup%C4%83%20trup%20a%20Domnului%2C%20Sf%C3%A2ntul%20Vasile%20cel%20Mare%2C%2001.01.2027%2C%20vineri%20diminea%C5%A3a%20%28Utrenia%20cu%20Canoane%29.pdf?ph=d865093a06",
+      "data_iso": "2027-01-01"
     }
   ]
 }
