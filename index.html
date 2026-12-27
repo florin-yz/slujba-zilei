@@ -42,12 +42,6 @@
       letter-spacing: 0.02em;
     }
 
-    .sub {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 4px;
-    }
-
     .list {
       display: flex;
       flex-direction: column;
@@ -161,13 +155,18 @@
       text-decoration: none;
       font-size: 0.98rem;
     }
+
+    .err {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px 0;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <h1>Slujbele Zilei</h1>
-      <div class="sub" id="meta">Se încarcă lista…</div>
     </header>
     <main class="list" id="list"></main>
     <section id="special-section" style="display:none;">
@@ -218,7 +217,6 @@
     }
 
     async function init() {
-      const metaEl = document.getElementById("meta");
       const listEl = document.getElementById("list");
       const specialSec = document.getElementById("special-section");
       const specialList = document.getElementById("special-list");
@@ -227,8 +225,6 @@
         const res = await fetch("slujbe.json?v=" + Date.now());
         if (!res.ok) throw new Error("Nu am putut încărca slujbe.json");
         const data = await res.json();
-
-        metaEl.textContent = `Sursa: slujbeortodoxe.com · Actualizat: ${data.actualizat_la || "—"}`;
 
         const zile = Array.isArray(data.zile) ? data.zile : [];
         const aziIso = data.azi_iso;
@@ -283,7 +279,7 @@
           specialSec.style.display = "none";
         }
       } catch (err) {
-        metaEl.textContent = "Eroare la încărcare: " + err.message;
+        listEl.innerHTML = `<div class="err">Eroare la încărcare: ${err.message}</div>`;
       }
     }
 
