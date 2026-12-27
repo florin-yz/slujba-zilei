@@ -1,7 +1,10 @@
 import datetime
 import json
 import re
+import subprocess
 import urllib.parse
+import zipfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pdfplumber
@@ -29,7 +32,7 @@ def date_tokens(dt: datetime.date) -> list[str]:
     ]
 
 
-def find_best_file_url(html: str, dt: datetime.date) -> str | None:
+def find_best_file_url(html: str, dt: datetime.date) -> tuple[str | None, str]:
     soup = BeautifulSoup(html, "html.parser")
     tokens = [t.lower() for t in date_tokens(dt)]
     candidates = []
@@ -45,103 +48,91 @@ def find_best_file_url(html: str, dt: datetime.date) -> str | None:
         score = 0
         if any(tok in combined for tok in tokens):
             score += 10
-        if ".pdf" in href.lower():
-            score += 4
-        elif ".docx" in href.lower():
-            score += 3
+        if ".docx" in href.lower():
+            score += 6
         elif ".doc" in href.lower():
+            score += 5
+        elif ".pdf" in href.lower():
             score += 2
         candidates.append((score, href))
 
     if not candidates:
-        return None
+        return None, ""
     candidates.sort(key=lambda x: x[0], reverse=True)
-    return candidates[0][1]
+    best_url = candidates[0][1]
+    low = best_url.lower()
+    kind = "docx" if ".docx" in low else ("doc" if ".doc" in low else "pdf")
+    return best_url, kind
 
 
-def extract_page_columns_text(page) -> list[str]:
-    words = page.extract_words(use_text_flow=False) or []
-    if not words:
-        txt = page.extract_text() or ""
-        return [ln.strip() for ln in txt.splitlines() if ln.strip()]
+def extract_docx_lines(path: Path) -> list[str]:
+    lines = []
+    with zipfile.ZipFile(path) as zf:
+        xml_data = zf.read("word/document.xml")
+    root = ET.fromstring(xml_data)
+    ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    for p in root.findall(".//w:p", ns):
+        texts = [t.text for t in p.findall(".//w:t", ns) if t.text]
+        line = " ".join("".join(texts).split()).strip()
+        if line:
+            lines.append(line)
+    return lines
 
-    width = page.width or 600
-    mid = width / 2.0
 
-    left_words = [w for w in words if (w["x0"] + w["x1"]) / 2.0 < mid * 0.96]
-    right_words = [w for w in words if (w["x0"] + w["x1"]) / 2.0 >= mid * 0.96]
+def extract_doc_lines(path: Path) -> list[str]:
+    # 1) Încearcă LibreOffice dacă e instalat (convertește .doc -> .docx)
+    try:
+        out_dir = Path("doc_tmp")
+        out_dir.mkdir(exist_ok=True)
+        subprocess.run(
+            ["libreoffice", "--headless", "--convert-to", "docx", str(path), "--outdir", str(out_dir)],
+            check=True,
+            timeout=60,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        converted = out_dir / (path.stem + ".docx")
+        if converted.exists():
+            return extract_docx_lines(converted)
+    except Exception:
+        pass
 
-    # Dacă nu e clar pe 2 coloane, păstrează ordinea normală
-    if len(left_words) < 15 or len(right_words) < 15:
-        ordered = [words]
-    else:
-        ordered = [left_words, right_words]
+    # 2) Fallback: extrage șiruri ASCII/UTF-16 lizibile din binar
+    raw = path.read_bytes()
+    text = raw.decode("latin-1", errors="ignore")
+    chunks = re.findall(r"[A-Za-zĂÂÎȘȚăâîșț0-9 ,.;:!?()\"'„”\-]{6,}", text)
+    return [" ".join(c.split()) for c in chunks]
 
-    out_lines = []
-    for col in ordered:
-        col_sorted = sorted(col, key=lambda w: (round(w["top"] / 6.0), w["x0"]))
-        rows = []
-        cur_y = None
-        cur_row = []
-        for w in col_sorted:
-            y = round(w["top"] / 6.0)
-            if cur_y is None or abs(y - cur_y) <= 1:
-                cur_row.append(w)
-                cur_y = y if cur_y is None else cur_y
-            else:
-                rows.append(" ".join(x["text"] for x in sorted(cur_row, key=lambda z: z["x0"])))
-                cur_row = [w]
-                cur_y = y
-        if cur_row:
-            rows.append(" ".join(x["text"] for x in sorted(cur_row, key=lambda z: z["x0"])))
-        out_lines.extend(rows)
-    return out_lines
+
+def extract_pdf_lines(path: Path) -> list[str]:
+    lines = []
+    with pdfplumber.open(path) as pdf:
+        for page in pdf.pages:
+            txt = page.extract_text() or ""
+            for raw in txt.splitlines():
+                line = " ".join(raw.split()).strip()
+                if line and not re.fullmatch(r"\d{1,3}", line):
+                    lines.append(line)
+    return lines
 
 
 def clean_lines(raw_lines: list[str]) -> list[str]:
-    merged = []
+    cleaned = []
     skip_single = {"c", "v", "m", "s", "p", "d"}
-
     for raw in raw_lines:
         line = " ".join(raw.split()).strip()
-        if not line:
-            continue
-        if re.fullmatch(r"\d{1,3}", line):
+        if not line or re.fullmatch(r"\d{1,3}", line):
             continue
         if line.lower() in skip_single:
             continue
-
-        # Lipește cuvintele rupte cu cratimă la final de rând
-        if merged and merged[-1].endswith("-") and re.match(r"^[a-zăâîșț]", line, re.I):
-            merged[-1] = merged[-1][:-1] + line
-            continue
-
-        # Lipește continuările evidente (încep cu literă mică sau cifră de verset după număr)
-        if merged and not re.match(r"^(PREOTUL|DIACONUL|STRANA|CORUL)\s*:", line, re.I):
-            prev = merged[-1]
-            prev_ends_sentence = re.search(r"[.!?:;…»”\"]\s*$", prev) is not None
-            starts_lowercase = re.match(r"^[a-zăâîșț]", line) is not None
-            is_short_heading = len(line) < 55 and line.isupper()
-
-            if (not prev_ends_sentence and starts_lowercase) or (
-                re.match(r"^\d+\.\s+[a-zăâîșț]", line) and len(prev) < 25
-            ):
-                merged[-1] = f"{prev} {line}"
-                continue
-            if is_short_heading:
-                merged.append(line)
-                continue
-
-        merged.append(line)
-
-    return merged
+        cleaned.append(line)
+    return cleaned
 
 
 def detect_section(line: str, current: str) -> str:
     up = re.sub(r"\s+", " ", line.upper()).strip()
-    if len(up) > 140:
+    if len(up) > 150:
         return current
-
     if re.search(r"\b(SF[ÂA]NTA\s+(ȘI\s+DUMNEZEIASCA\s+)?LITURGHIE|LITURGHIA\s+SF[ÂA]NTULUI|DUMNEZEIASCA\s+LITURGHIE)\b", up):
         return "liturghia"
     if re.search(r"\bVECERNIA\b", up) and "DUPĂ LITURGHIE" not in up:
@@ -154,24 +145,14 @@ def detect_section(line: str, current: str) -> str:
 def split_services(lines: list[str], dt: datetime.date) -> dict:
     vecernia, utrenia, liturghia = [], [], []
     mode = "utrenia"
-    seen_marker = False
-
     for line in lines:
-        new_mode = detect_section(line, mode)
-        if new_mode != mode or re.search(r"\b(VECERNIA|UTRENIA|LITURGHIE)\b", line.upper()):
-            seen_marker = True
-        mode = new_mode
-
+        mode = detect_section(line, mode)
         if mode == "vecernia":
             vecernia.append(line)
         elif mode == "liturghia":
             liturghia.append(line)
         else:
             utrenia.append(line)
-
-    # Dacă nu s-a detectat nicio delimitare clară, nu lăsa totul gol pe o rubrică
-    if not seen_marker and lines and not liturghia and not vecernia:
-        utrenia = lines
 
     return {
         "data": dt.strftime("%d.%m.%Y"),
@@ -187,20 +168,22 @@ def main():
     resp = requests.get(BASE_URL, headers=HEADERS, timeout=30)
     resp.raise_for_status()
 
-    file_url = find_best_file_url(resp.text, today)
+    file_url, kind = find_best_file_url(resp.text, today)
     if not file_url:
         raise RuntimeError("Nu am găsit fișier pentru data de azi.")
 
     file_resp = requests.get(file_url, headers=HEADERS, timeout=60)
     file_resp.raise_for_status()
 
-    tmp_pdf = Path("slujba_azi.pdf")
-    tmp_pdf.write_bytes(file_resp.content)
+    tmp_file = Path(f"slujba_azi.{kind or 'bin'}")
+    tmp_file.write_bytes(file_resp.content)
 
-    raw_lines = []
-    with pdfplumber.open(tmp_pdf) as pdf:
-        for page in pdf.pages:
-            raw_lines.extend(extract_page_columns_text(page))
+    if kind == "docx":
+        raw_lines = extract_docx_lines(tmp_file)
+    elif kind == "doc":
+        raw_lines = extract_doc_lines(tmp_file)
+    else:
+        raw_lines = extract_pdf_lines(tmp_file)
 
     lines = clean_lines(raw_lines)
     payload = split_services(lines, today)
