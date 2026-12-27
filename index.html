@@ -3,30 +3,36 @@
 :root{--bg:#fbfaf7;--ink:#1b1b1f;--red:#9b1c1c;--soft:#eef0f5}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111318;--ink:#e8e6e1;--red:#ff8f85;--soft:#1d212b}}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 Georgia,serif}
-main{max-width:34em;margin:auto;padding:20px 16px}
+main{max-width:34em;margin:auto;padding:20px 16px 48px}
 h1,h2{text-align:center;color:var(--red)}h2{font-size:1.2em}
 #zile{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
 button{flex:none;min-height:48px;padding:6px 16px;border:0;border-radius:8px;background:var(--soft);color:var(--ink);font:inherit}
 button[aria-pressed=true]{background:var(--red);color:var(--bg)}
 a{display:block;padding:18px 4px;border-bottom:1px solid var(--soft);color:var(--ink);text-decoration:none;font-weight:bold}
 a small{display:block;font-weight:normal;color:var(--red)}
-</style></head><body><main><h1>Slujbele Zilei</h1><div id="zile"></div><h2 id="data"></h2><div id="lista">Se încarcă…</div></main><script>
+details{margin-top:32px}
+summary{padding:14px 16px;border-radius:8px;background:var(--soft);color:var(--red);font-weight:bold;cursor:pointer}
+</style></head><body><main><h1>Slujbele Zilei</h1><div id="zile"></div><h2 id="data"></h2><div id="lista">Se încarcă…</div>
+<details id="rubrica"><summary>Slujbe speciale</summary><div id="speciale"></div></details></main><script>
 const $=id=>document.getElementById(id);
 const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 const scrie=(z,o)=>new Date(z+"T12:00").toLocaleDateString("ro-RO",o);
 let slujbe=[];
+function rand(s,nota){
+  const a=document.createElement("a");a.href=s.fisier;a.textContent=s.titlu;
+  if(nota){const m=document.createElement("small");m.textContent=nota;a.append(m)}
+  return a;
+}
 function arata(zi){
   sessionStorage.zi=zi;
   for(const b of $("zile").children)b.setAttribute("aria-pressed",b.dataset.zi===zi);
   $("data").textContent=scrie(zi,{weekday:"long",day:"numeric",month:"long"});
   const azi=slujbe.filter(s=>s.data===zi);
   $("lista").textContent=azi.length?"":"Nu există slujbe publicate pentru această zi.";
-  for(const s of azi){
-    const a=document.createElement("a");a.href=s.fisier;a.textContent=s.titlu;
-    if(s.varianta){const m=document.createElement("small");m.textContent=s.varianta;a.append(m)}
-    $("lista").append(a);
-  }
+  for(const s of azi)$("lista").append(rand(s,s.varianta));
 }
+$("rubrica").open=sessionStorage.speciale==="da";
+$("rubrica").ontoggle=()=>sessionStorage.speciale=$("rubrica").open?"da":"nu";
 fetch("slujbe.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   slujbe=d.slujbe;
   const zile=[...new Set([iso(0),iso(1),...slujbe.map(s=>s.data).filter(z=>z>=iso(0))])].sort();
@@ -36,5 +42,9 @@ fetch("slujbe.json?v="+Date.now()).then(r=>r.json()).then(d=>{
     b.onclick=()=>arata(z);$("zile").append(b);
   }
   arata(zile.includes(sessionStorage.zi)?sessionStorage.zi:iso(0));
+  for(const s of slujbe.filter(s=>s.speciala&&(!s.data||s.data>=iso(0)))){
+    const nota=[s.data&&scrie(s.data,{day:"numeric",month:"long"}),s.varianta].filter(Boolean).join(", ");
+    $("speciale").append(rand(s,nota));
+  }
 }).catch(()=>$("lista").textContent="Nu s-a putut încărca. Reîncarcă pagina.");
 </script></body></html>
