@@ -1,289 +1,40 @@
-<!doctype html>
-<html lang="ro">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Slujbele Zilei</title>
-  <style>
-    :root {
-      --bg: #f7f5f0;
-      --card: #ffffff;
-      --ink: #1e1c1a;
-      --muted: #6c665f;
-      --accent: #7a1c1c;
-      --border: #ddd6cb;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 18px 14px 48px;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Times New Roman", Times, Georgia, serif;
-      line-height: 1.45;
-    }
-
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .day-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-
-    .day-card.today {
-      border: 2px solid var(--accent);
-      box-shadow: 0 6px 20px rgba(122, 28, 28, 0.12);
-      margin: 4px 0;
-      background: #fffdfb;
-    }
-
-    .day-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .day-date {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .badge-today {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.78rem;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-family: system-ui, -apple-system, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .tab-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      text-decoration: none;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .tab-btn span {
-      font-size: 0.76rem;
-      font-weight: 400;
-      color: var(--muted);
-      margin-top: 2px;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    .tab-btn.active-link {
-      border-color: var(--accent);
-      background: #fdf6f6;
-      color: var(--accent);
-    }
-
-    .tab-btn.disabled {
-      opacity: 0.48;
-      pointer-events: none;
-    }
-
-    .section-label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin: 14px 2px 4px;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    .special-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .special-item {
-      display: block;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 11px 14px;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 0.98rem;
-    }
-
-    .err {
-      text-align: center;
-      color: var(--muted);
-      padding: 18px 0;
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <h1>Slujbele Zilei</h1>
-    </header>
-    <main class="list" id="list"></main>
-    <section id="special-section" style="display:none;">
-      <div class="section-label">Slujbe speciale</div>
-      <div class="special-list" id="special-list"></div>
-    </section>
-  </div>
-
-  <script>
-    const RO_DAYS = {
-      Monday: "Luni",
-      Tuesday: "Marți",
-      Wednesday: "Miercuri",
-      Thursday: "Joi",
-      Friday: "Vineri",
-      Saturday: "Sâmbătă",
-      Sunday: "Duminică"
-    };
-
-    function renderCard(day, isToday) {
-      const card = document.createElement("section");
-      card.className = "day-card" + (isToday ? " today" : "");
-
-      const roDay = RO_DAYS[day.zi_saptamana] || day.zi_saptamana || "";
-      const vecClass = day.vecernia_url ? "tab-btn active-link" : "tab-btn disabled";
-      const utrClass = day.utrenia_liturghia_url ? "tab-btn active-link" : "tab-btn disabled";
-
-      const vecHref = day.vecernia_url ? `href="${day.vecernia_url}" target="_blank" rel="noopener"` : "";
-      const utrHref = day.utrenia_liturghia_url ? `href="${day.utrenia_liturghia_url}" target="_blank" rel="noopener"` : "";
-
-      card.innerHTML = `
-        <div class="day-top">
-          <div class="day-date">${roDay}, ${day.data_ro}</div>
-          ${isToday ? '<div class="badge-today">Azi</div>' : ""}
-        </div>
-        <div class="tabs">
-          <a class="${vecClass}" ${vecHref}>
-            Vecernia
-            <span>${day.vecernia_url ? "PDF original" : "Indisponibil"}</span>
-          </a>
-          <a class="${utrClass}" ${utrHref}>
-            Utrenia și Sf. Liturghie
-            <span>${day.utrenia_liturghia_url ? "PDF original" : "Indisponibil"}</span>
-          </a>
-        </div>
-      `;
-      return card;
-    }
-
-    async function init() {
-      const listEl = document.getElementById("list");
-      const specialSec = document.getElementById("special-section");
-      const specialList = document.getElementById("special-list");
-
-      try {
-        const res = await fetch("slujbe.json?v=" + Date.now());
-        if (!res.ok) throw new Error("Nu am putut încărca slujbe.json");
-        const data = await res.json();
-
-        const zile = Array.isArray(data.zile) ? data.zile : [];
-        const aziIso = data.azi_iso;
-
-        const idxToday = zile.findIndex(d => d.data_iso === aziIso);
-        const before = idxToday >= 0 ? zile.slice(0, idxToday) : [];
-        const todayItem = idxToday >= 0 ? zile[idxToday] : null;
-        const after = idxToday >= 0 ? zile.slice(idxToday + 1) : zile;
-
-        listEl.innerHTML = "";
-
-        if (before.length) {
-          const lbl = document.createElement("div");
-          lbl.className = "section-label";
-          lbl.textContent = "Zile anterioare";
-          listEl.appendChild(lbl);
-          before.forEach(d => listEl.appendChild(renderCard(d, false)));
-        }
-
-        if (todayItem) {
-          const lbl = document.createElement("div");
-          lbl.className = "section-label";
-          lbl.textContent = "Ziua liturgică de azi";
-          listEl.appendChild(lbl);
-          const todayCard = renderCard(todayItem, true);
-          listEl.appendChild(todayCard);
-          setTimeout(() => todayCard.scrollIntoView({ block: "center", behavior: "smooth" }), 120);
-        }
-
-        if (after.length) {
-          const lbl = document.createElement("div");
-          lbl.className = "section-label";
-          lbl.textContent = "Zile următoare";
-          listEl.appendChild(lbl);
-          after.forEach(d => listEl.appendChild(renderCard(d, false)));
-        }
-
-        const specials = Array.isArray(data.slujbe_speciale) ? data.slujbe_speciale : [];
-        if (specials.length > 0) {
-          specialList.innerHTML = "";
-          specials.forEach(s => {
-            const a = document.createElement("a");
-            a.className = "special-item";
-            a.href = s.url;
-            a.target = "_blank";
-            a.rel = "noopener";
-            a.textContent = s.titlu;
-            specialList.appendChild(a);
-          });
-          specialSec.style.display = "block";
-        } else {
-          specialSec.style.display = "none";
-        }
-      } catch (err) {
-        listEl.innerHTML = `<div class="err">Eroare la încărcare: ${err.message}</div>`;
-      }
-    }
-
-    init();
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Slujbele Zilei</title><style>
+:root{--bg:#fbfaf7;--ink:#1b1b1f;--red:#9b1c1c;--soft:#eef0f5}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111318;--ink:#e8e6e1;--red:#ff8f85;--soft:#1d212b}}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 Georgia,serif}
+main{max-width:34em;margin:auto;padding:20px 16px}
+h1,h2{text-align:center;color:var(--red)}h2{font-size:1.2em}
+#zile{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+button{flex:none;min-height:48px;padding:6px 16px;border:0;border-radius:8px;background:var(--soft);color:var(--ink);font:inherit}
+button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+a{display:block;padding:18px 4px;border-bottom:1px solid var(--soft);color:var(--ink);text-decoration:none;font-weight:bold}
+a small{display:block;font-weight:normal;color:var(--red)}
+</style></head><body><main><h1>Slujbele Zilei</h1><div id="zile"></div><h2 id="data"></h2><div id="lista">Se încarcă…</div></main><script>
+const $=id=>document.getElementById(id);
+const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const scrie=(z,o)=>new Date(z+"T12:00").toLocaleDateString("ro-RO",o);
+let slujbe=[];
+function arata(zi){
+  sessionStorage.zi=zi;
+  for(const b of $("zile").children)b.setAttribute("aria-pressed",b.dataset.zi===zi);
+  $("data").textContent=scrie(zi,{weekday:"long",day:"numeric",month:"long"});
+  const azi=slujbe.filter(s=>s.data===zi);
+  $("lista").textContent=azi.length?"":"Nu există slujbe publicate pentru această zi.";
+  for(const s of azi){
+    const a=document.createElement("a");a.href=s.fisier;a.textContent=s.titlu;
+    if(s.varianta){const m=document.createElement("small");m.textContent=s.varianta;a.append(m)}
+    $("lista").append(a);
+  }
+}
+fetch("slujbe.json?v="+Date.now()).then(r=>r.json()).then(d=>{
+  slujbe=d.slujbe;
+  const zile=[...new Set([iso(0),iso(1),...slujbe.map(s=>s.data).filter(z=>z>=iso(0))])].sort();
+  for(const z of zile){
+    const b=document.createElement("button");b.dataset.zi=z;
+    b.textContent=z===iso(0)?"Azi":z===iso(1)?"Mâine":scrie(z,{weekday:"short",day:"numeric"});
+    b.onclick=()=>arata(z);$("zile").append(b);
+  }
+  arata(zile.includes(sessionStorage.zi)?sessionStorage.zi:iso(0));
+}).catch(()=>$("lista").textContent="Nu s-a putut încărca. Reîncarcă pagina.");
+</script></body></html>
